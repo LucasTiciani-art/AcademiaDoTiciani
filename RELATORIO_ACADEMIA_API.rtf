@@ -1,0 +1,115 @@
+{\rtf1\ansi\deff0
+\fonttbl{\f0 Calibri;}
+\viewkind4\uc1
+\fs24
+\b\fs32 RELATÓRIO DO PROJETO: ACADEMIA API\b0\fs24\par
+\par
+\b 1. IDENTIFICACAO DO PROJETO\b0\par
+\b Nome:\b0 Academia API\par
+\b Finalidade:\b0 Desenvolvimento de uma API REST para gestao de academia.\par
+\b Ambiente de desenvolvimento:\b0 Windows.\par
+\b Data do relatorio:\b0 01/12/2026.\par
+\b Tecnologias:\b0 Node.js, Express.js, JavaScript CommonJS, PostgreSQL, Prisma ORM, JWT, Bcrypt, Zod, Swagger/OpenAPI, Jest, Supertest, Helmet, CORS, dotenv e express-rate-limit.\par
+\par
+\b 2. OBJETIVO\b0\par
+O projeto tem como objetivo disponibilizar uma aplicacao backend organizada, segura e modular para o gerenciamento de alunos, professores, planos, matriculas, exercicios, treinos, pagamentos, frequencia, usuarios, perfis e relatorios de uma academia.\par
+\par
+\b 3. ARQUITETURA\b0\par
+Foi utilizada a arquitetura MVC, com separacao entre rotas, controllers, services, repositories, middlewares, validators, configuracoes e utilitarios. A aplicacao utiliza JSON padronizado para respostas de sucesso e erro.\par
+\par
+\b Estrutura principal:\b0\par
+- prisma/: schema, migrations e seed.\par
+- src/config/: configuracao da conexao com banco de dados.\par
+- src/controllers/: recepcao e resposta das requisicoes HTTP.\par
+- src/services/: concentracao das regras de negocio.\par
+- src/repositories/: acesso aos dados.\par
+- src/routes/: definicao das rotas REST.\par
+- src/middlewares/: autenticacao, autorizacao, validacao e erros.\par
+- src/validators/: validacao de dados com Zod.\par
+- src/docs/: configuracao da documentacao Swagger.\par
+- tests/: testes automatizados.\par
+\par
+\b 4. FUNCIONALIDADES IMPLEMENTADAS\b0\par
+\b Alunos:\b0 cadastro, consulta, listagem, atualizacao, ativacao, desativacao e consulta de matriculas, pagamentos e frequencias.\par
+\b Professores:\b0 cadastro, consulta, listagem, atualizacao, ativacao e desativacao.\par
+\b Planos:\b0 cadastro, consulta, listagem, atualizacao, ativacao e desativacao. Somente planos ativos podem ser contratados.\par
+\b Matriculas:\b0 criacao, consulta, listagem, atualizacao, renovacao e cancelamento.\par
+\b Exercicios:\b0 cadastro, consulta, listagem, atualizacao e desativacao.\par
+\b Treinos:\b0 criacao, consulta, listagem, atualizacao, arquivamento, associacao de exercicios e remocao de exercicios.\par
+\b Pagamentos:\b0 registro, consulta, listagem, confirmacao, estorno e identificacao de pendencias e atrasos.\par
+\b Frequencia:\b0 registro de entrada e saida, consulta individual e historico por aluno.\par
+\b Usuarios:\b0 cadastro, consulta, listagem, atualizacao e desativacao.\par
+\b Autenticacao:\b0 login, logout e consulta do usuario autenticado.\par
+\b Dashboard e relatorios:\b0 indicadores de alunos, professores, matriculas, planos e pagamentos, alem de relatorios por periodo e por aluno.\par
+\par
+\b 5. PERFIS DE ACESSO\b0\par
+Foram implementados os perfis ADMINISTRADOR, RECEPCIONISTA, PROFESSOR, FINANCEIRO e ALUNO. O controle de acesso utiliza autenticao JWT e middleware de autorizacao por papel. O perfil ALUNO possui restricoes para consultar apenas os proprios dados.\par
+\par
+\b 6. MODELAGEM DOS DADOS\b0\par
+O schema Prisma contempla Usuario, Perfil, Permissao, Aluno, Professor, Plano, Matricula, Exercicio, Treino, TreinoExercicio, Pagamento, Frequencia e Auditoria. A modelagem utiliza UUID, campos createdAt e updatedAt, relacionamentos, unicidade, indices e integridade referencial.\par
+\par
+\b 7. SEGURANCA\b0\par
+Foram implementados ou configurados os seguintes recursos:\par
+- autenticacao por JSON Web Token;\par
+- hash de senhas com Bcrypt;\par
+- validacao de entradas com Zod;\par
+- protecao contra SQL Injection por meio do Prisma;\par
+- Helmet para cabecalhos HTTP de seguranca;\par
+- CORS configuravel;\par
+- limitacao de requisicoes;\par
+- tratamento centralizado de erros;\par
+- controle de acesso por perfis;\par
+- nao retorno de senhas ou hashes nas respostas;\par
+- auditoria das operacoes financeiras e de login.\par
+\par
+\b 8. DOCUMENTACAO DA API\b0\par
+Foi configurada documentacao Swagger/OpenAPI, disponibilizada no endereco:\par
+\b http://localhost:3000/api/docs\b0\par
+\par
+\b 9. CONFIGURACAO DE BANCO DE DADOS\b0\par
+\b Banco PostgreSQL:\b0 configuracao prevista pela variavel DATABASE_URL no arquivo .env. Requer a execucao das migrations e do seed.\par
+\b Banco JSON para simulacao:\b0 foi implementada uma alternativa persistente em arquivo para execucao local sem PostgreSQL. A variavel DATABASE_MODE deve ser configurada como json e JSON_DATABASE_FILE deve apontar para o arquivo database.json.\par
+\par
+\b Arquivo de dados:\b0 database.json\par
+\b Exemplo de ambiente JSON:\b0 .env.json.example\par
+\par
+\b 10. USUARIO ADMINISTRADOR INICIAL\b0\par
+\b E-mail:\b0 admin@academia.local\par
+\b Senha inicial:\b0 Trocar@123\par
+Esta senha deve ser alterada antes da implantacao em ambiente de producao.\par
+\par
+\b 11. EXECUCAO\b0\par
+\b Modo JSON:\b0 npm run dev:json\par
+\b Modo PostgreSQL:\b0 npm run dev\par
+\b Gerar Prisma Client:\b0 npm run prisma:generate\par
+\b Executar migrations:\b0 npm run prisma:migrate\par
+\b Executar seed:\b0 npm run prisma:seed\par
+\b Executar testes:\b0 npm test\par
+\par
+\b 12. TESTES\b0\par
+Foram configurados Jest e Supertest. O teste de integracao basico verificou a disponibilidade da API por meio do endpoint /api/health. Durante a validacao final, a sintaxe dos arquivos JavaScript foi verificada e o teste foi aprovado: 1 suite e 1 teste aprovados.\par
+\par
+Tambem foram confirmados os seguintes resultados:\par
+- endpoint /api/health respondeu com status HTTP 200;\par
+- endpoint /api/docs respondeu corretamente;\par
+- login do administrador foi realizado com sucesso;\par
+- rota protegida /api/dashboard foi consultada com um token JWT valido;\par
+- a API iniciou sem erro no modo de banco JSON.\par
+\par
+\b 13. PADRAO DAS RESPOSTAS\b0\par
+As respostas de sucesso seguem o formato com success, message e data. As respostas de erro seguem o formato com success, message e errors, utilizando os codigos HTTP adequados.\par
+\par
+\b 14. LIMITACOES E PROXIMOS PASSOS\b0\par
+O banco JSON e destinado a demonstracao e testes locais; nao substitui um banco PostgreSQL para ambiente de producao. Como proximidades recomendadas, destacam-se:\par
+- criar uma suite completa de testes de integracao para todos os modulos;\par
+- executar migrations em uma instancia PostgreSQL ativa;\par
+- conectar banco JSON a mais operacoes de CRUD, caso seja necessario manter integralmente o modo demonstrativo;\par
+- configurar backup e recuperacao em producao;\par
+- configurar variaveis de producao e certificados;\par
+- alterar a senha administrativa inicial;\par
+- ampliar os exemplos da documentacao Swagger;\par
+- revisar vulnerabilidades dos pacotes informadas pelo gerenciador npm.\par
+\par
+\b 15. CONCLUSAO\b0\par
+O projeto atende a estrutura solicitada e contem os modulos, rotas, modelagem, seguranca, autenticao, autorizacao, seed, documentacao e testes necessarios para demonstracao e inicio da implementacao. O servidor pode ser executado localmente com o banco JSON, permitindo validar o funcionamento das rotas sem a necessidade de instalar PostgreSQL para a primeira etapa do projeto.\par
+}

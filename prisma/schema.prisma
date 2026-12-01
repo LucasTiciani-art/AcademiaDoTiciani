@@ -1,0 +1,246 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PerfilNome {
+  ADMINISTRADOR
+  RECEPCIONISTA
+  PROFESSOR
+  FINANCEIRO
+  ALUNO
+}
+
+enum StatusGeral {
+  ATIVO
+  INATIVO
+}
+
+enum StatusMatricula {
+  ATIVA
+  CANCELADA
+  EXPIRADA
+}
+
+enum StatusPagamento {
+  PENDENTE
+  PAGO
+  ATRASADO
+  ESTORNADO
+}
+
+enum StatusTreino {
+  ATIVO
+  INATIVO
+  ARQUIVADO
+}
+
+model Usuario {
+  id        String   @id @default(uuid())
+  nome      String
+  email     String   @unique
+  senha     String
+  status    StatusGeral @default(ATIVO)
+  perfilId  String
+  perfil    Perfil   @relation(fields: [perfilId], references: [id])
+  alunoId   String?  @unique
+  aluno     Aluno?   @relation(fields: [alunoId], references: [id])
+  professorId String? @unique
+  professor Professor? @relation(fields: [professorId], references: [id])
+  auditorias Auditoria[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email, status])
+}
+
+model Perfil {
+  id          String       @id @default(uuid())
+  nome        PerfilNome   @unique
+  descricao   String?
+  usuarios    Usuario[]
+  permissoes  Permissao[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model Permissao {
+  id        String   @id @default(uuid())
+  chave     String   @unique
+  descricao String
+  perfis    Perfil[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Aluno {
+  id             String       @id @default(uuid())
+  nomeCompleto   String
+  cpf            String       @unique
+  email          String       @unique
+  telefone       String?
+  dataNascimento DateTime
+  sexo           String?
+  endereco       String?
+  status         StatusGeral  @default(ATIVO)
+  usuario        Usuario?
+  matriculas     Matricula[]
+  frequencias    Frequencia[]
+  treinos        Treino[]
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@index([nomeCompleto, cpf, status])
+}
+
+model Professor {
+  id          String       @id @default(uuid())
+  nome        String
+  cpf         String       @unique
+  email       String       @unique
+  telefone    String?
+  especialidade String
+  cref        String?
+  status      StatusGeral  @default(ATIVO)
+  usuario     Usuario?
+  treinos     Treino[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([nome, especialidade, status])
+}
+
+model Plano {
+  id          String      @id @default(uuid())
+  nome        String      @unique
+  descricao   String?
+  valor       Decimal     @db.Decimal(10, 2)
+  duracaoDias Int
+  beneficios  String[]
+  status      StatusGeral @default(ATIVO)
+  matriculas  Matricula[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@index([nome, status])
+}
+
+model Matricula {
+  id             String          @id @default(uuid())
+  alunoId        String
+  planoId        String
+  aluno          Aluno           @relation(fields: [alunoId], references: [id])
+  plano          Plano           @relation(fields: [planoId], references: [id])
+  dataInicio     DateTime
+  dataTermino    DateTime
+  valorContratado Decimal        @db.Decimal(10, 2)
+  status         StatusMatricula @default(ATIVA)
+  dataCancelamento DateTime?
+  pagamentos     Pagamento[]
+  frequencias    Frequencia[]
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  @@index([alunoId, planoId, status])
+  @@index([dataInicio, dataTermino])
+}
+
+model Exercicio {
+  id             String           @id @default(uuid())
+  nome           String           @unique
+  descricao      String?
+  grupoMuscular  String
+  tipoExercicio  String
+  instrucoes     String?
+  ativo          Boolean          @default(true)
+  treinoExercicios TreinoExercicio[]
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  @@index([nome, grupoMuscular, ativo])
+}
+
+model Treino {
+  id             String           @id @default(uuid())
+  alunoId        String
+  professorId    String
+  aluno          Aluno            @relation(fields: [alunoId], references: [id])
+  professor      Professor        @relation(fields: [professorId], references: [id])
+  nome           String
+  descricao      String?
+  dataValidade   DateTime?
+  status         StatusTreino     @default(ATIVO)
+  exercicios     TreinoExercicio[]
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  @@index([alunoId, professorId, status])
+}
+
+model TreinoExercicio {
+  id          String    @id @default(uuid())
+  treinoId    String
+  exercicioId String
+  treino      Treino    @relation(fields: [treinoId], references: [id], onDelete: Cascade)
+  exercicio   Exercicio @relation(fields: [exercicioId], references: [id])
+  series      Int
+  repeticoes  String
+  carga       Decimal?  @db.Decimal(10, 2)
+  intervalo   Int?
+  ordem       Int
+  observacoes String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@unique([treinoId, exercicioId, ordem])
+  @@index([treinoId, exercicioId])
+}
+
+model Pagamento {
+  id            String          @id @default(uuid())
+  matriculaId   String
+  matricula     Matricula       @relation(fields: [matriculaId], references: [id])
+  valor         Decimal         @db.Decimal(10, 2)
+  dataVencimento DateTime
+  dataPagamento DateTime?
+  formaPagamento String?
+  status        StatusPagamento @default(PENDENTE)
+  descricao     String?
+  identificadorEstorno String?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  @@index([matriculaId, status, dataVencimento])
+}
+
+model Frequencia {
+  id          String    @id @default(uuid())
+  alunoId     String
+  matriculaId String
+  aluno       Aluno     @relation(fields: [alunoId], references: [id])
+  matricula   Matricula @relation(fields: [matriculaId], references: [id])
+  data        DateTime  @default(now())
+  horarioEntrada DateTime
+  horarioSaida   DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([alunoId, matriculaId, data])
+}
+
+model Auditoria {
+  id        String   @id @default(uuid())
+  usuarioId String?
+  usuario   Usuario? @relation(fields: [usuarioId], references: [id])
+  acao      String
+  entidade  String
+  entidadeId String?
+  detalhes  Json?
+  createdAt DateTime @default(now())
+
+  @@index([entidade, entidadeId, createdAt])
+}

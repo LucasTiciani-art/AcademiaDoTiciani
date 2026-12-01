@@ -1,0 +1,83 @@
+{
+  "perfil": [
+    {
+      "id": "perfil-admin",
+      "nome": "ADMINISTRADOR",
+      "descricao": "Acesso administrativo completo",
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "id": "perfil-recepcionista",
+      "nome": "RECEPCIONISTA",
+      "descricao": "Operações de atendimento",
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "id": "perfil-professor",
+      "nome": "PROFESSOR",
+      "descricao": "Gestão de treinos",
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "id": "perfil-financeiro",
+      "nome": "FINANCEIRO",
+      "descricao": "Gestão financeira",
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "id": "perfil-aluno",
+      "nome": "ALUNO",
+      "descricao": "Acesso próprio",
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    }
+  ],
+  "permissao": [],
+  "usuario": [
+    {
+      "id": "usuario-admin",
+      "nome": "Administrador Inicial",
+      "email": "admin@academia.local",
+      "senha": "$2b$12$JDvrInPEGlVE1O8Rrc/FpuOQae1Am1JH1pq05Z9hBaEjfMXQ6ecUG",
+      "status": "ATIVO",
+      "perfilId": "perfil-admin",
+      "alunoId": null,
+      "professorId": null,
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-01T00:00:00.000Z"
+    }
+  ],
+  "aluno": [],
+  "professor": [],
+  "plano": [],
+  "matricula": [],
+  "exercicio": [],
+  "treino": [],
+  "treinoExercicio": [],
+  "pagamento": [],
+  "frequencia": [],
+  "auditoria": [
+    {
+      "id": "5f000c24-f81c-485d-8fff-c37a3756a58b",
+      "createdAt": "2026-12-01T11:54:19.669Z",
+      "updatedAt": "2026-12-01T11:54:19.669Z",
+      "usuarioId": "usuario-admin",
+      "acao": "LOGIN",
+      "entidade": "Usuario",
+      "entidadeId": "usuario-admin"
+    },
+    {
+      "id": "de5caba8-f2d0-4894-9bf6-45f5f7a9d9b6",
+      "createdAt": "2026-12-01T11:54:36.699Z",
+      "updatedAt": "2026-12-01T11:54:36.699Z",
+      "usuarioId": "usuario-admin",
+      "acao": "LOGIN",
+      "entidade": "Usuario",
+      "entidadeId": "usuario-admin"
+    }
+  ]
+}
